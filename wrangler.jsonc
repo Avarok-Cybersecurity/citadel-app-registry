@@ -1,0 +1,12 @@
+{
+  // The App Registry Worker. Every request runs the Worker first, so the stored bytes under
+  // registry/store are reachable only through the three routes in src/route.ts.
+  "name": "citadel-app-registry",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./registry",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  }
+}

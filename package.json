@@ -1,0 +1,16 @@
+{
+  "name": "citadel-app-registry",
+  "private": true,
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:lengths": "node scripts/check-file-lengths.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20251121.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}
