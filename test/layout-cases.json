@@ -1,0 +1,8 @@
+{
+  "_about": "Each route the Worker answers and the store key it reads. The Worker (test/layout.test.ts) and the publisher (publish/tests/layout.rs) are both held to it, so what one writes is what the other reads.",
+  "cases": [
+    { "route": "/apps/list", "kind": "list", "key": "list.json" },
+    { "route": "/apps/r/net.avarok.compute-pool/1.2.3", "kind": "release", "id": "net.avarok.compute-pool", "version": "1.2.3", "key": "r/net.avarok.compute-pool/1.2.3.json" },
+    { "route": "/apps/a/abababababababababababababababababababababababababababababababab", "kind": "artefact", "sha256": "abababababababababababababababababababababababababababababababab", "key": "a/abababababababababababababababababababababababababababababababab" }
+  ]
+}

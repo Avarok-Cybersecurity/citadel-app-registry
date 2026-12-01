@@ -1,0 +1,115 @@
+# Publishes to the App Registry: a release from an author's signed bundle, or a yank.
+#
+# The live registry is fetched and verified under the pinned authority key (authority.pub), mirrored
+# into registry/store, the publication is added by registry-publish (publish/), and the Worker is
+# deployed with the whole store. Nothing runs while authority.pub holds UNSET: there is no
+# Registry Authority key until the organisation's CITADEL_REGISTRY_AUTHORITY_MLDSA_SEED exists.
+#
+# A bundle is a .tar.gz holding manifest.json, app.mldsa.sig (the author's signature) and files/;
+# the author's release pipeline publishes it, and its SHA-256 is passed here so exactly those bytes
+# are published.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: release or yank
+        required: true
+        type: choice
+        options: [release, yank]
+      bundle_url:
+        description: "release: the bundle's https URL"
+        required: false
+      bundle_sha256:
+        description: "release: the bundle's SHA-256, hex"
+        required: false
+      first_list:
+        description: "release: true only for the registry's first publication"
+        required: false
+        type: boolean
+        default: false
+      app:
+        description: "yank: the app id"
+        required: false
+      version:
+        description: "yank: the version"
+        required: false
+      reason:
+        description: "yank: why, shown to installers"
+        required: false
+
+concurrency:
+  group: registry-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: registry
+    env:
+      REGISTRY_URL: ${{ vars.REGISTRY_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The authority key is pinned and the registry is named
+        run: |
+          set -euo pipefail
+          if grep -qx UNSET authority.pub; then
+            echo "::error::authority.pub holds UNSET: pin the Registry Authority's public key first"
+            exit 1
+          fi
+          test -n "$REGISTRY_URL" || { echo "::error::the REGISTRY_URL variable is not set"; exit 1; }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --locked --release -p citadel-app-registry-publish
+      - name: Fetch the bundle and check its digest
+        if: inputs.command == 'release'
+        env:
+          BUNDLE_URL: ${{ inputs.bundle_url }}
+          BUNDLE_SHA256: ${{ inputs.bundle_sha256 }}
+        run: |
+          set -euo pipefail
+          case "$BUNDLE_URL" in https://*) ;; *) echo "::error::bundle_url must be https"; exit 1 ;; esac
+          printf '%s' "$BUNDLE_SHA256" | grep -qE '^[0-9a-f]{64}$' || { echo "::error::bundle_sha256 must be 64 lowercase hex"; exit 1; }
+          curl --fail --silent --show-error --location --max-filesize 134217728 -o "$RUNNER_TEMP/bundle.tar.gz" "$BUNDLE_URL"
+          echo "$BUNDLE_SHA256  $RUNNER_TEMP/bundle.tar.gz" | sha256sum --check --strict
+          mkdir "$RUNNER_TEMP/bundle"
+          tar --extract --gzip --no-same-owner --no-same-permissions --file "$RUNNER_TEMP/bundle.tar.gz" --directory "$RUNNER_TEMP/bundle"
+      - name: Assemble the publication
+        env:
+          CITADEL_REGISTRY_AUTHORITY_MLDSA_SEED: ${{ secrets.CITADEL_REGISTRY_AUTHORITY_MLDSA_SEED }}
+          COMMAND: ${{ inputs.command }}
+          FIRST_LIST: ${{ inputs.first_list }}
+          APP: ${{ inputs.app }}
+          VERSION: ${{ inputs.version }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          set -euo pipefail
+          args=(--registry "$REGISTRY_URL" --authority-key authority.pub --out registry/store)
+          if [ "$COMMAND" = release ]; then
+            args+=(--bundle "$RUNNER_TEMP/bundle")
+            [ "$FIRST_LIST" = true ] && args+=(--first-list)
+          else
+            args+=(--app "$APP" --version "$VERSION" --reason "$REASON")
+          fi
+          ./target/release/registry-publish "$COMMAND" "${args[@]}"
+      - name: Deploy the Worker with the whole store
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CITADEL_CF_DEPLOY_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.50.0 deploy
+      - name: The registry serves the list just published
+        run: |
+          set -euo pipefail
+          for _ in 1 2 3 4 5 6; do
+            if curl --fail --silent "$REGISTRY_URL/apps/list" -o "$RUNNER_TEMP/live.json" && cmp -s "$RUNNER_TEMP/live.json" registry/store/list.json; then
+              echo "the live list is the published one"; exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::the registry does not serve the list just published"
+          exit 1
