@@ -1,0 +1,26 @@
+[package]
+name = "citadel-app-registry-publish"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Assembles and countersigns App Registry publications: the list, the release and its files."
+publish = false
+
+[[bin]]
+name = "registry-publish"
+path = "src/bin/registry_publish.rs"
+
+# The list, release and manifest types and their rules are citadel-workspace-types' (one source of
+# truth); the signatures are citadel-app-signature's. Both come from the same pinned revision.
+[dependencies]
+citadel-workspace-types = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "a3292eafa5c97c3877b9883149127a3095d95672" }
+citadel-app-signature = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "a3292eafa5c97c3877b9883149127a3095d95672" }
+citadel-app-id = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "a3292eafa5c97c3877b9883149127a3095d95672" }
+serde = "1"
+serde_json = "1"
+hex = "0.4"
+zeroize = "1.8"
+ureq = "2.12"
+
+[dev-dependencies]
+base64 = "0.22"
