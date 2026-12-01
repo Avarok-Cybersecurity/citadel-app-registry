@@ -2,6 +2,8 @@
 //! `--out`, then add a release (or a yank) assembled by the pure library, so a deploy of `--out`
 //! serves everything that was served before and the new publication.
 //!
+//! URL is the registry's base, ending in /apps (https://work.avarok.net/apps).
+//!
 //!   registry-publish release --registry URL --authority-key FILE --bundle DIR --out DIR [--first-list]
 //!   registry-publish yank    --registry URL --authority-key FILE --app ID --version V --reason TEXT --out DIR
 //!   registry-publish public-key    (the public key of the seed, to compare with authority.pub)
@@ -9,7 +11,9 @@
 //! The authority's seed is read from CITADEL_REGISTRY_AUTHORITY_MLDSA_SEED (hex) and must derive the
 //! pinned public key in `--authority-key`. A bundle holds manifest.json, app.mldsa.sig and files/.
 
-use citadel_app_registry_publish::layout::{artefact_key, release_key, LIST_KEY};
+use citadel_app_registry_publish::layout::{
+    artefact_key, artefact_url, list_url, release_key, release_url, LIST_KEY,
+};
 use citadel_app_registry_publish::publish::{publish, yank, Publication};
 use citadel_app_registry_publish::submission::{named_files, Submission};
 use citadel_app_signature::{sha256, AppSigningKey};
@@ -106,7 +110,7 @@ fn authority_from_env() -> Result<AppSigningKey, Fail> {
 
 /// The live list, verified under the pinned key; none only when `--first-list` says there is none.
 fn current_list(registry: &str, pinned: &str, first: bool) -> Result<Option<RegistryList>, Fail> {
-    match (get(&format!("{registry}/apps/list"))?, first) {
+    match (get(&list_url(registry))?, first) {
         (None, true) => Ok(None),
         (None, false) => {
             Err("the registry has no list; pass --first-list for the first publication".into())
@@ -129,7 +133,7 @@ fn mirror(registry: &str, list: &RegistryList, out: &Path) -> Result<(), Fail> {
     for app in &list.apps {
         for listed in &app.versions {
             let key = release_key(&app.id, &listed.version);
-            let bytes = get(&format!("{registry}/apps/r/{}/{}", app.id, listed.version))?
+            let bytes = get(&release_url(registry, &app.id, &listed.version))?
                 .ok_or(format!("{key} is listed but not served"))?;
             let release: SignedRelease =
                 serde_json::from_slice(&bytes).map_err(|why| why.to_string())?;
@@ -140,7 +144,7 @@ fn mirror(registry: &str, list: &RegistryList, out: &Path) -> Result<(), Fail> {
             let manifest = AppManifest::from_bytes(release.manifest.as_bytes())
                 .map_err(|why| why.to_string())?;
             for digest in named_files(&manifest) {
-                let file = get(&format!("{registry}/apps/a/{digest}"))?
+                let file = get(&artefact_url(registry, &digest))?
                     .ok_or(format!("file {digest} is not served"))?;
                 if hex::encode(sha256(&file)) != digest {
                     return Err(format!("file {digest} does not match its digest"));

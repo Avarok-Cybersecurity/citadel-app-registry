@@ -4,6 +4,11 @@
   "name": "citadel-app-registry",
   "main": "src/index.ts",
   "compatibility_date": "2025-11-01",
+  // Same origin as the app. The tenant Worker is routed on work.avarok.net/*; the more specific
+  // pattern wins (developers.cloudflare.com/workers/configuration/routing/routes/), so this Worker
+  // answers everything under /apps/ and the tenant Worker nothing there.
+  "routes": [{ "pattern": "work.avarok.net/apps/*", "zone_name": "avarok.net" }],
+  "workers_dev": false,
   "assets": {
     "directory": "./registry",
     "binding": "ASSETS",
