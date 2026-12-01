@@ -4,6 +4,7 @@
 //!
 //!   registry-publish release --registry URL --authority-key FILE --bundle DIR --out DIR [--first-list]
 //!   registry-publish yank    --registry URL --authority-key FILE --app ID --version V --reason TEXT --out DIR
+//!   registry-publish public-key    (the public key of the seed, to compare with authority.pub)
 //!
 //! The authority's seed is read from CITADEL_REGISTRY_AUTHORITY_MLDSA_SEED (hex) and must derive the
 //! pinned public key in `--authority-key`. A bundle holds manifest.json, app.mldsa.sig and files/.
@@ -36,7 +37,13 @@ fn main() -> ExitCode {
 }
 
 fn run(args: Vec<String>) -> Result<(), Fail> {
-    let (command, flags) = args.split_first().ok_or("a command: release or yank")?;
+    let (command, flags) = args
+        .split_first()
+        .ok_or("a command: release, yank or public-key")?;
+    if command == "public-key" {
+        println!("{}", authority_from_env()?.public_key_hex());
+        return Ok(());
+    }
     let flag = |name: &str| -> Result<String, Fail> {
         let at = flags
             .iter()
@@ -89,6 +96,12 @@ fn run(args: Vec<String>) -> Result<(), Fail> {
     }
     .map_err(|why| format!("refused: {why:?}"))?;
     write_publication(&out, &publication)
+}
+
+fn authority_from_env() -> Result<AppSigningKey, Fail> {
+    let seed =
+        Zeroizing::new(std::env::var(SEED_ENV).map_err(|_| format!("{SEED_ENV} is not set"))?);
+    AppSigningKey::from_seed_hex(&seed).map_err(|why| format!("{SEED_ENV}: {why}"))
 }
 
 /// The live list, verified under the pinned key; none only when `--first-list` says there is none.
