@@ -13,9 +13,9 @@ path = "src/bin/registry_publish.rs"
 # The list, release and manifest types and their rules are citadel-workspace-types' (one source of
 # truth); the signatures are citadel-app-signature's. Both come from the same pinned revision.
 [dependencies]
-citadel-workspace-types = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d" }
-citadel-app-signature = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d" }
-citadel-app-id = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d" }
+citadel-workspace-types = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "bf033bb45353b136fea344a6c38c89b9ddce745f" }
+citadel-app-signature = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "bf033bb45353b136fea344a6c38c89b9ddce745f" }
+citadel-app-id = { git = "https://github.com/Avarok-Cybersecurity/citadel-workspace", rev = "bf033bb45353b136fea344a6c38c89b9ddce745f" }
 serde = "1"
 serde_json = "1"
 hex = "0.4"

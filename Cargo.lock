@@ -144,12 +144,12 @@ dependencies = [
 [[package]]
 name = "citadel-app-id"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 
 [[package]]
 name = "citadel-app-net-policy"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 
 [[package]]
 name = "citadel-app-registry-publish"
@@ -169,7 +169,7 @@ dependencies = [
 [[package]]
 name = "citadel-app-sdk-types"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "ciborium",
  "serde",
@@ -179,7 +179,7 @@ dependencies = [
 [[package]]
 name = "citadel-app-signature"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "citadel-app-id",
  "hex",
@@ -191,9 +191,10 @@ dependencies = [
 [[package]]
 name = "citadel-identity"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "base64",
+ "citadel_identity_digest",
  "hmac",
  "ml-dsa",
  "serde",
@@ -205,7 +206,7 @@ dependencies = [
 [[package]]
 name = "citadel-ihttp-types"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "ciborium",
  "citadel-app-id",
@@ -216,7 +217,7 @@ dependencies = [
 [[package]]
 name = "citadel-internal-service-macros"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -226,7 +227,7 @@ dependencies = [
 [[package]]
 name = "citadel-internal-service-types"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "bytes",
  "citadel-app-sdk-types",
@@ -242,7 +243,7 @@ dependencies = [
 [[package]]
 name = "citadel-workspace-types"
 version = "0.1.0"
-source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d#d1671bd5001e932ab4c0ae7ee9acd8cd9dd2e54d"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "base64",
  "citadel-app-id",
@@ -262,9 +263,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "citadel_identity_digest"
+version = "0.15.1"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
+dependencies = [
+ "sha3",
+]
+
+[[package]]
 name = "citadel_io"
-version = "0.14.0"
-source = "git+https://github.com/Avarok-Cybersecurity/Citadel-Protocol?rev=191a683c#191a683c76fa6fad4bf364d43bd2c9f97fceef01"
+version = "0.15.1"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "bincode",
  "bytes",
@@ -283,8 +292,8 @@ dependencies = [
 
 [[package]]
 name = "citadel_io_macros"
-version = "0.14.0"
-source = "git+https://github.com/Avarok-Cybersecurity/Citadel-Protocol?rev=191a683c#191a683c76fa6fad4bf364d43bd2c9f97fceef01"
+version = "0.15.1"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -293,8 +302,8 @@ dependencies = [
 
 [[package]]
 name = "citadel_types"
-version = "0.14.0"
-source = "git+https://github.com/Avarok-Cybersecurity/Citadel-Protocol?rev=191a683c#191a683c76fa6fad4bf364d43bd2c9f97fceef01"
+version = "0.15.1"
+source = "git+https://github.com/Avarok-Cybersecurity/citadel-workspace?rev=bf033bb45353b136fea344a6c38c89b9ddce745f#bf033bb45353b136fea344a6c38c89b9ddce745f"
 dependencies = [
  "bincode",
  "bytes",
@@ -1083,6 +1092,9 @@ name = "rand_core"
 version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+dependencies = [
+ "getrandom 0.2.17",
+]
 
 [[package]]
 name = "rand_core"
@@ -1455,7 +1467,6 @@ dependencies = [
  "bytes",
  "libc",
  "mio",
- "parking_lot",
  "pin-project-lite",
  "socket2",
  "tokio-macros",
